@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<xex>
+  <sysdll/>
+  <!-- LinkUI owns 0x91A00000. Editors and Xbox360Stream own 0x91D00000. Stay under 1 MB so this image ends before 0x91D00000. -->
+  <!-- 0x91C00000 conflicted on this console (0xC0000018) with no XEX of that name listed. -->
+  <baseaddr addr="0x91E00000"/>
+  <format><compressed/></format>
+  <!-- ImageXEX wants an export container name for sysdll images even with no exports. -->
+  <exportcontainer name="NebulahStream.xex"/>
+</xex>

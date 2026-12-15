@@ -1,0 +1,6 @@
+﻿The Detours.cpp and Detours.h files were adapted from WirelessInput360:
+https://github.com/UncreativeXenon/WirelessInput360
+
+WirelessInput360 credits the Detours implementation to iMoD1998 in its header.
+The upstream repository distributes these files under the accompanying MIT license.
+

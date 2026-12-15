@@ -1,0 +1,11 @@
+LIBRARY NebulahCompanion
+EXPORTS
+    NebulahPing @1
+    NebulahLoad @4
+    NebulahManagedState @5
+    NebulahUnload @6
+    NebulahForceRelease @7
+    NebulahInputProbe @8
+    NebulahInputPulse @9
+    NebulahInputStop @10
+

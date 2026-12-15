@@ -1,0 +1,25 @@
+# Profile and achievement work: future list
+
+Research only. No profile or achievement write is enabled in Nebulah Link. Each item needs its own evidence before it becomes a control in the production UI.
+
+## What the references actually do
+
+- **AppNET, local source:** `Web-App-Container/AppNET/ApparitionNET Studio/GForm28.cs` downloads a profile package after telling the user to sign out, then opens it with `STFSPackage` and `ProfilePackage`. The inspected form does not show a completed save/upload path. `GForm5.cs` invokes an `xam.xex` export through RPC for an achievement routine and contains a separate `stdio.xex` loading path. The form displays success without a console read-back. These are workflow clues, not verified edit recipes. Do not copy its hard-coded paths, calls, or binaries.
+- **CherryBlossom:** its [README](https://github.com/xanstomper/CherryBlossom/blob/87bd4e78e0e7be3ed62340e115590e4634c552c7/README.md) advertises profile and achievement editing. The [Go handlers](https://github.com/xanstomper/CherryBlossom/blob/87bd4e78e0e7be3ed62340e115590e4634c552c7/server/main.go#L270-L310) persist a `VirtualProfile` and achievement list as server JSON; [unlock handlers](https://github.com/xanstomper/CherryBlossom/blob/87bd4e78e0e7be3ed62340e115590e4634c552c7/server/main.go#L1207-L1285) change that list. Its [Aurora script](https://github.com/xanstomper/CherryBlossom/blob/87bd4e78e0e7be3ed62340e115590e4634c552c7/dashboard/User/Scripts/ProfileModder.lua#L50-L111) calls the server API. Its [offline script](https://github.com/xanstomper/CherryBlossom/blob/87bd4e78e0e7be3ed62340e115590e4634c552c7/FINAL-USB/Apps/CherryBlossom/OfflineProfile.lua#L75-L110) writes another JSON file. None of those paths demonstrates changing an Xbox profile package or console achievement record. Its stealth, Gold and key-based server architecture does not fit Nebulah's local Neighborhood bridge.
+- **Format reference:** [XeCLI](https://github.com/SaveEditors/xecli) separates local profile-package, GPD and achievement inspection from console connection. Its GPL-3.0 code is a research reference; do not copy it into Nebulah without a separate license review.
+
+## Pull from this list in order
+
+| Order | Candidate | Proof needed before shipping |
+| --- | --- | --- |
+| 1 | **Read-only profile inventory.** Explicitly select one console profile, show only a display name and offline/online state, and keep identifiers out of status, logs, diagnostics and saved settings. | The selected profile is the one the console reports. Disconnect and target switch clear the view. PC and phone sessions cannot expose another user's profile. |
+| 2 | **Read-only achievements.** List games, achievement names, points and unlock state for the selected profile, one title at a time. | Compare counts and state with the console UI on two titles. Missing API support reports unavailable, never invented zeroes. |
+| 3 | **Package backup and validation.** For a user-selected, signed-out local profile, copy its actual package to a user-chosen PC path, measure the bytes, and validate the container and embedded records without modifying them. | A second read has the same hash; truncated or mismatched packages fail closed. No package bytes, account IDs or keys enter app logs, telemetry or the public repo. |
+| 4 | **One reversible offline profile field.** Pick a field that is proven local and writable, such as an offline display preference. Preview old/new values, save to a staged copy, validate it, then offer explicit replacement and rollback. | The console accepts the edited package after sign-in, shows the intended field, and rollback restores the original bytes. No write to a signed-in or cloud-synced profile. Package signing requirements must be established without collecting private console keys. |
+| 5 | **One achievement operation.** Investigate a supported Companion/XAM route for a selected profile and one achievement in one measured title. Keep it private and disabled until the route, title context and persistence are established. | A single change is observed in the Xbox UI and read back after title exit and reboot; failures do not claim success. Document whether the operation can be reversed. |
+| 6 | **Broader editor.** Add further local profile fields, per-title achievement selection and batch actions only after independent hardware checks and clear recovery behavior for each. | Second-console and second-profile separation, offline/online behavior, account sync effects, and recovery from interrupted writes all pass. |
+
+## Shared write boundary
+
+Use Nebulah's existing PC-only write permission, explicit console/profile selection, fresh preview and confirmation, staged transfer, actual-byte read-back and rollback pattern. Bind each request to the current console and profile; reject changes during sign-in, title/console switch or uncertain connection. Never infer Gamerscore from a server-side JSON number or claim an Xbox Live account change from a local edit. Do not expose profile data through routine status or phone pairing.
+
